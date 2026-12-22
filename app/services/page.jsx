@@ -11,14 +11,14 @@ const services = [
     title: "Frontend Development",
     description:
       "I create modern, responsive, and interactive user interfaces using React, Next.js, and Tailwind CSS with a strong focus on performance and user experience.",
-    path: "",
+    path: "/contact",
   },
   {
     num: "02",
     title: "Full Stack Web Development",
     description:
       "I build scalable and high-performance web applications using the MERN stack and Next.js, handling everything from frontend UI to backend APIs and database architecture.",
-    path: "",
+    path: "/contact",
   },
 
   {
@@ -26,28 +26,28 @@ const services = [
     title: "WordPress Development",
     description:
       "I design visually stunning and fully customized WordPress websites using Elementor and Divi, helping you elevate your online presence with ease.",
-    path: "",
+    path: "/contact",
   },
   {
     num: "04",
     title: "Shopify Development",
     description:
       "I develop and customize Shopify stores, including theme customization, performance optimization, and conversion-focused design to grow your eCommerce business.",
-    path: "",
+    path: "/contact",
   },
   {
     num: "05",
     title: "SEO",
     description:
       "I offer comprehensive SEO services, expertly managing both on-page and off-page strategies to boost visibility.",
-    path: "",
+    path: "/contact",
   },
   {
     num: "06",
     title: "Figma Design/MockUp",
     description:
       "I can design customized logos, mock-ups, and wireframes in Figma, perfectly aligned with your project needs.",
-    path: "",
+    path: "/contact",
   },
 ];
 
@@ -75,6 +75,7 @@ const Services = () => {
                   </div>
                   <Link
                     href={serviceItem.path}
+                    aria-label={`Contact me about ${serviceItem.title}`}
                     className="w-[70px] h-[70px] rounded-full bg-white group-hover:bg-accent transition-all duration-500 flex justify-center items-center hover:-rotate-45 group-hover:scale-105"
                   >
                     <BsArrowDownRight className="text-primary text-3xl" />

@@ -14,14 +14,13 @@ import {
 
 import Link from "next/link";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import WorkSliderBtns from "@/components/WorkSliderBtns";
 
 const projects = [
   {
     num: "01",
     category: "frontend",
-    title: "Project 1",
+    title: "VIBES",
     description:
       "I created a movie website called 'VIBES' for watching trailers using the TMDB API. I developed the frontend using React.js, Redux, Axios, SASS, infinite scroll, and Git.",
     stack: [
@@ -38,7 +37,7 @@ const projects = [
   {
     num: "02",
     category: "frontend",
-    title: "Project 2",
+    title: "GlobEdwise",
     description:
       "I developed a website for Globedwise using Next.js, incorporating Bootstrap 5, TypeScript, React Slick Slider, Axios, and Git.",
     stack: [
@@ -49,13 +48,13 @@ const projects = [
       { name: "Git" },
     ],
     image: "/assets/projects/globedwise.png",
-    live: "https://globedwise.com/  ",
+    live: "https://globedwise.com/",
     github: "",
   },
   {
     num: "03",
     category: "WordPress ",
-    title: "Project 3",
+    title: "Dotzoo",
     description:
       "I developed the website dotzoo.net for Dotzoo.inc. using WordPress from scratch. Utilizing Elementor and its addons, I chose the Phlox theme and implemented the Metform plugin for the contact form. After completion, I deployed it on the domain dotzoo.net.",
     stack: [
@@ -72,7 +71,7 @@ const projects = [
   {
     num: "04",
     category: "frontend",
-    title: "Project 4",
+    title: "IELTS GlobEdwise",
     description:
       "I created the website ielts.Globedwise using React.js, featuring React Bootstrap, TypeScript, React Slick Slider, Axios, and Git. This site is dedicated to running their Google ads on a live subdomain.",
     stack: [
@@ -88,7 +87,7 @@ const projects = [
   {
     num: "05",
     category: "WP E-commerce",
-    title: "Project 5",
+    title: "PPE Mart",
     description:
       "I created an E-Commerce website called PPE Mart using WordPress to sell COVID-19 and PPE kit products. I utilized Elementor and WooCommerce, setting up the entire E-commerce functionality with the Zakra theme.",
     stack: [
@@ -104,7 +103,7 @@ const projects = [
   {
     num: "06",
     category: "WP CoffeeShop",
-    title: "Project 6",
+    title: "Coffee Shop Website",
     description:
       "I developed a website for a client offering web development services using the Divi theme and page builder. The project included creating a visually appealing blog page for a coffee shop and integrating WhatsApp chat functionality to enhance customer engagement.",
     stack: [
@@ -120,7 +119,7 @@ const projects = [
   {
     num: "07",
     category: "Bibek Trust",
-    title: "Project 7",
+    title: "Bibek Trust",
     description:
       "This is a Simple React Js Website for a Trust, which name Is Bibek Trust, Here I created a beautiful and responsive UI in React JS with Tailwind CSS for styling and Client is using Zoho Form",
     stack: [
@@ -211,30 +210,26 @@ const Work = () => {
       <div className="container mx-auto">
         <div className="flex flex-col lg:flex-row gap-[30px]">
           {/* project details  */}
-          <div className="w-full lg:w-[50%] lg:h-[460px] flex flex-col lg:justify-between order-2 lg:order-none">
-            <div className="flex flex-col gap-[30px] h-[50%] ">
+          <div className="w-full lg:w-[50%] flex flex-col order-2 lg:order-none">
+            <div className="flex flex-col gap-[30px] ">
               {/* outline num  */}
               <div className="text-8xl leading-none font-extrabold text-transparent text-outline">
                 {project.num}
               </div>
               {/* poject category  */}
               <h2 className="text-[36px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">
-                {project.category} project
+                {project.title}
               </h2>
+              <p className="text-accent">{project.category}</p>
               {/* project description  */}
               <p className="text-white/60">{project.description} </p>
               {/* stack  */}
               <div className="flex gap-2 flex-wrap">
                 {project.stack.map((item, index) => {
                   return (
-                    <Button
-                      key={index}
-                      className=""
-                      size="md"
-                      variant="outline"
-                    >
+                    <span key={index} className="inline-flex items-center rounded-full border border-accent px-6 h-[48px] text-accent">
                       {item.name}
-                    </Button>
+                    </span>
                   );
                 })}
               </div>
@@ -242,32 +237,30 @@ const Work = () => {
               <div className="border border-white/20"></div>
               {/* Links  */}
               <div className="flex items-center gap-4">
-                {/* Project live button  */}
-                <Link href={project.live}>
+                {project.live && (
                   <TooltipProvider delayDuration={100}>
                     <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/20 flex items-center justify-center group">
-                        <BsArrowUpRight className="text-white text-3xl group-hover:rotate-45 transition-all ease-in-out group-hover:text-accent" />
+                      <TooltipTrigger asChild>
+                        <Link href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} live`} className="w-[70px] h-[70px] rounded-full bg-white/20 flex items-center justify-center group">
+                          <BsArrowUpRight className="text-white text-3xl group-hover:rotate-45 transition-all ease-in-out group-hover:text-accent" />
+                        </Link>
                       </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Live View</p>
-                      </TooltipContent>
+                      <TooltipContent><p>Live View</p></TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
-                </Link>
-                {/* Project github repo button  */}
-                <Link href={project.github}>
+                )}
+                {project.github && (
                   <TooltipProvider delayDuration={100}>
                     <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/20 flex items-center justify-center group ">
-                        <BsGithub className="text-white text-3xl group-hover:text-accent" />
+                      <TooltipTrigger asChild>
+                        <Link href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`} className="w-[70px] h-[70px] rounded-full bg-white/20 flex items-center justify-center group">
+                          <BsGithub className="text-white text-3xl group-hover:text-accent" />
+                        </Link>
                       </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Github Repo</p>
-                      </TooltipContent>
+                      <TooltipContent><p>GitHub Repo</p></TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
-                </Link>
+                )}
               </div>
             </div>
           </div>

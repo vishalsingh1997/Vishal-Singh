@@ -40,7 +40,7 @@ import Link from "next/link";
 const about = {
   title: "About Me",
   description:
-    "I’m a web developer with over 3+ years of experience, skilled in multiple technologies, always exploring new tools and enhancing my skills every day.",
+    "I’m a web developer working in web development since 2022, skilled in multiple technologies, always exploring new tools and enhancing my skills every day.",
   info: [
     { fieldName: "Name", fieldValue: "Vishal Singh" },
     {
@@ -54,7 +54,7 @@ const about = {
       fieldValue: "vishal1997official@gmail.com",
       path: "mailto:vishal1997official@gmail.com",
     },
-    { fieldName: "Experience", fieldValue: "3+ Years" },
+    { fieldName: "Experience", fieldValue: "Since 2022" },
     {
       fieldName: "LinkedIN",
       fieldValue: "vishal-singh-56a9051b5",
@@ -69,7 +69,7 @@ const about = {
 const experience = {
   title: "My Experience",
   description:
-    "With over 3+ years of development experience, I’ve worked on various technologies, delivering innovative solutions and enhancing user experiences.",
+    "Since starting my development career in 2022, I’ve worked on various technologies, delivering innovative solutions and enhancing user experiences.",
   items: [
     {
       company: "Climbax Entertainment Pvt Ltd.",

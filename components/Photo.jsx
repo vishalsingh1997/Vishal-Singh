@@ -21,7 +21,7 @@ const Photo = () => {
             priority
             quality={100}
             fill
-            alt=""
+            alt="Vishal Singh"
             className="object-contain rounded-full border border-accent/30 "
           />
         </div>

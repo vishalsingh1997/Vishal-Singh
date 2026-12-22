@@ -39,6 +39,7 @@ const info = [
 ];
 
 const Contact = () => {
+  const [isSending, setIsSending] = useState(false);
   const [formData, setFormData] = useState({
     firstname: "",
     lastName: "",
@@ -57,56 +58,21 @@ const Contact = () => {
     setFormData({ ...formData, service: value });
   };
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
-    // Here you can handle the form submission, e.g., send data to an API
-    console.log("Form submitted:", formData);
-    // Reset the form
-    setFormData({
-      firstname: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      service: "",
-      message: "",
-    });
+    if (isSending) return;
+    setIsSending(true);
 
-    const data = {
-      to_name: formData.firstname,
-      to_email: formData.email,
-      message: formData.message,
-    };
-
-    const serviceId = "service_n4tykla";
-    const templateId = "template_o3v91zi";
-    const userId = "BARMjYz2LnjU4Zn52";
-
-    emailjs
-      .send(serviceId, templateId, formData, userId)
-      .then((response) => {
-        // console.log("Email sent successfully..🎉", response.status, response.text);
-        toast.success("Email sent successfully..🎉", {
-          position: "bottom-right",
-          theme: "dark",
-        });
-
-        // Reset form data after submission
-        setFormData({
-          firstname: "",
-          lastName: "",
-          email: "",
-          phone: "",
-          service: "",
-          message: "",
-        });
-      })
-      .catch((err) => {
-        console.error("Failed to send email:", err);
-        toast.error("Ooops..! Failed to send email. ❌", {
-          position: "bottom-right",
-          theme: "dark",
-        });
-      });
+    try {
+      await emailjs.send("service_n4tykla", "template_o3v91zi", formData, "BARMjYz2LnjU4Zn52");
+      setFormData({ firstname: "", lastName: "", email: "", phone: "", service: "", message: "" });
+      toast.success("Message sent successfully!", { position: "bottom-right", theme: "dark" });
+    } catch (err) {
+      console.error("Failed to send email:", err);
+      toast.error("Could not send your message. Please try again.", { position: "bottom-right", theme: "dark" });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -132,75 +98,53 @@ const Contact = () => {
                 Please fill out the form below to inquire about the services I
                 offer. I will get back to you promptly. Thank you! 🚀
               </p>
-              {/* input  */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Input
-                  type="firstname"
-                  placeholder="First Name"
-                  name="firstname"
-                  value={formData.firstname}
-                  onChange={handleChange}
-                  required
-                />
-                <Input
-                  type="lastname"
-                  placeholder="Last Name"
-                  name="lastName"
-                  value={formData.lastName}
-                  onChange={handleChange}
-                />
-                <Input
-                  type="eamil"
-                  placeholder="Email Address"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                />
-                <Input
-                  type="phone"
-                  placeholder="Phone Number"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-              {/* select  */}
-              <Select onValueChange={handleSelectChange}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select a Service" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Select a Service</SelectLabel>
-                    <SelectItem value="web-development">
-                      Web Development(React/Next.js)
-                    </SelectItem>
-                    <SelectItem value="wp-development">
-                      WordPress Websites
-                    </SelectItem>
-                    <SelectItem value="web-customization">
-                      Website Customization
-                    </SelectItem>
-                    <SelectItem value="seo-service">Seo Services</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              {/* textarea  */}
-              <Textarea
-                className="h-[220px]"
-                placeholder="Type your Message here!"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-              />
-              {/* Submit btn  */}
-              <Button type="submit" className="max-w-48 gap-2 " size="md">
-                Send Message{" "}
-                <BsSendFill className="hover:transform hover:translate-x-2 group-hover:scale-105 transition-all ease-linear" />
-              </Button>
+              <fieldset disabled={isSending} className="flex flex-col gap-6">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  <label className="flex flex-col gap-2" htmlFor="firstname">
+                    First Name
+                    <Input id="firstname" type="text" name="firstname" autoComplete="given-name" value={formData.firstname} onChange={handleChange} required />
+                  </label>
+                  <label className="flex flex-col gap-2" htmlFor="lastName">
+                    Last Name
+                    <Input id="lastName" type="text" name="lastName" autoComplete="family-name" value={formData.lastName} onChange={handleChange} />
+                  </label>
+                  <label className="flex flex-col gap-2" htmlFor="email">
+                    Email Address
+                    <Input id="email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required />
+                  </label>
+                  <label className="flex flex-col gap-2" htmlFor="phone">
+                    Phone Number
+                    <Input id="phone" type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} required />
+                  </label>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="service">Service</label>
+                  <Select value={formData.service} onValueChange={handleSelectChange} disabled={isSending}>
+                    <SelectTrigger id="service" className="w-full">
+                      <SelectValue placeholder="Select a Service" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectLabel>Select a Service</SelectLabel>
+                        <SelectItem value="frontend-development">Frontend Development</SelectItem>
+                        <SelectItem value="web-development">Full Stack Web Development</SelectItem>
+                        <SelectItem value="wp-development">WordPress Development</SelectItem>
+                        <SelectItem value="shopify-development">Shopify Development</SelectItem>
+                        <SelectItem value="seo-service">SEO Services</SelectItem>
+                        <SelectItem value="figma-design">Figma Design and Mockups</SelectItem>
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <label className="flex flex-col gap-2" htmlFor="message">
+                  Message
+                  <Textarea id="message" className="h-[220px]" name="message" value={formData.message} onChange={handleChange} required />
+                </label>
+                <Button type="submit" disabled={isSending} className="max-w-48 gap-2 disabled:opacity-50" size="md">
+                  {isSending ? "Sending..." : "Send Message"}
+                  <BsSendFill aria-hidden="true" />
+                </Button>
+              </fieldset>
             </form>
           </div>
           {/* info */}

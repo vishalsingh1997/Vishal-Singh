@@ -4,10 +4,6 @@ import CountUp from "react-countup"
 
 const stats = [
     {
-        num: 3,
-        text: "Years of experience",
-    },
-    {
         num: 28,
         text: "Project Completed",
     },

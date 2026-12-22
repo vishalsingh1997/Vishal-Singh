@@ -22,16 +22,16 @@ const Home = () => {
             </p>
             {/* button and social icons  */}
             <div className="flex flex-col items-center gap-8  lg:flex-row">
-              <Link href='/assets/cv/vishal_singh_frontend_2025.pdf' target="_blank">
-                <Button
+              <Button asChild
                   variant="outline"
                   size="lg"
                   className="flex items-center gap-2"
                 >
-                  <span>Download CV</span>
-                  <FiDownload className="text-xl" />
-                </Button>
-              </Link>
+                  <Link href="/assets/cv/vishal-singh-resume-05-08-2026.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>Download CV</span>
+                    <FiDownload className="text-xl" />
+                  </Link>
+              </Button>
               <div className="mb-8 lg:mb-0">
                 <Socials
                   containerStyles="flex gap-6"
