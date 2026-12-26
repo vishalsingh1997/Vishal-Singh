@@ -47,7 +47,7 @@ export default function Lanyard() {
             <div className="lanyard-card badge-front" aria-hidden={flipped}>
               <div className="badge-top"><span>V / S</span><span>DEVELOPER ID <i>✳</i></span></div>
               <div className="badge-photo"><Image src="/assets/projects/vissu.png" alt="Portrait of Vishal Singh" fill sizes="184px" priority /></div>
-              <div className="badge-bottom"><span className="badge-caption">FULL STACK DEVELOPER</span><strong>Vishal<br />Singh<span>.</span></strong><div className="badge-meta"><span>NEW DELHI, INDIA</span><span>✳ 2022 — NOW</span></div></div>
+              <div className="badge-bottom"><span className="badge-caption">FULL STACK DEVELOPER</span><strong>Vishal Singh<span>.</span></strong><p className="badge-experience">4+ YEARS OF EXPERIENCE</p><div className="badge-meta"><span>NEW DELHI, INDIA</span><span>✳ 2022 — NOW</span></div></div>
             </div>
             <div className="lanyard-card badge-back" aria-hidden={!flipped}>
               <div className="badge-top"><span>V / S</span><span>ABOUT ME <i>✳</i></span></div>

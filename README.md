@@ -20,5 +20,6 @@ Review the résumé, current role, project links and portfolio figures periodica
 
 - `v0.1.0` marks the portfolio immediately before the single-page redesign.
 - `v1.0.0` marks the single-page redesign.
+- `v1.0.1` centers the ID card details and adds experience.
 
 To inspect the earlier version locally, run `git switch --detach v0.1.0`; return to the current branch with `git switch main`. To undo the redesign in a new commit, use `git revert v1.0.0` on the current branch and resolve any conflicts before pushing. Reverting preserves the existing history; review the result and deployment before publishing.
