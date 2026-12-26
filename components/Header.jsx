@@ -1,41 +1,61 @@
+"use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Button } from "./ui/button";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
-//components
-import Nav from "./Nav";
-import MobileNav from "./MobileNav";
-import { FaPhoneAlt } from "react-icons/fa";
+const links = [
+  { name: "Home", id: "home" },
+  { name: "Services", id: "services" },
+  { name: "Work", id: "work" },
+  { name: "Resume", id: "resume" },
+  { name: "Contact", id: "contact" },
+];
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
 
-const Header = () => {
+  useEffect(() => {
+    let frame = 0;
+    const updateActive = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        const threshold = 140;
+        let current = "home";
+        for (const { id } of links) {
+          const section = document.getElementById(id);
+          if (section && section.getBoundingClientRect().top <= threshold) current = id;
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10) current = "contact";
+        setActive(current);
+        frame = 0;
+      });
+    };
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("hashchange", updateActive);
+    updateActive();
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("hashchange", updateActive);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const toggleTheme = () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("portfolio-theme", next); } catch {}
+  };
+  const navigate = (id) => { setOpen(false); setActive(id); };
   return (
-    <header className="py-8 xl:py-12 text-white">
-      <div className="container mx-auto flex justify-between items-center">
-        {/* LOGO  */}
-        <Link href="/">
-          <h1 className="text-4xl font-semibold">
-            Vishal<span className="text-accent">.</span>
-          </h1>
-        </Link>
-
-        {/* DESKTOP NAV    */}
-
-        <div className="hidden lg:flex items-center gap-8">
-          <Nav />
-          <Link href="tel:+916395458500">
-            <Button className="flex items-center gap-2">
-              Hire Me <FaPhoneAlt />
-            </Button>
-          </Link>
-        </div>
-
-        {/* mobile nav  */}
-
-        <div className="lg:hidden">
-          <MobileNav />
-        </div>
+    <header className="header wrap">
+      <Link href="/#home" onClick={() => navigate("home")} className="brand" aria-label="Vishal Singh home"><span className="brand-mark">V<span>✳</span></span><span className="brand-name">VISHAL SINGH<small>DESIGN / DEVELOPMENT</small></span></Link>
+      <nav className="desktop-nav" aria-label="Main navigation">{links.map((link) => <Link className={active === link.id ? "nav-link active" : "nav-link"} href={`/#${link.id}`} onClick={() => navigate(link.id)} key={link.id} aria-current={active === link.id ? "location" : undefined}>{link.name}</Link>)}</nav>
+      <div className="header-actions">
+        <button className="theme-toggle icon-button" type="button" onClick={toggleTheme} aria-label="Toggle light and dark mode"><Sun className="theme-sun" size={18} /><Moon className="theme-moon" size={18} /></button>
+        <Link className="header-contact" href="/#contact" onClick={() => navigate("contact")}>LET’S TALK <ArrowUpRight size={15} /></Link>
+        <button className="menu-toggle icon-button" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
       </div>
+      {open && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{links.map((link) => <Link href={`/#${link.id}`} key={link.id} onClick={() => navigate(link.id)} aria-current={active === link.id ? "location" : undefined}>{link.name}<ArrowUpRight size={16} /></Link>)}</nav>}
     </header>
   );
-};
-
-export default Header;
+}

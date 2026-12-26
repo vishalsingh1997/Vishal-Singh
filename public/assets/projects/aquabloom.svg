@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">AquaBloom</title>
+  <desc id="desc">Illustration of three glass bottles filled with colourful water for the AquaBloom puzzle game.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e1f7ff"/><stop offset="1" stop-color="#e8ddff"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".78"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+    <clipPath id="bottle"><path d="M0 0h108v220a54 54 0 0 1-108 0z"/></clipPath>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <circle cx="480" cy="286" r="230" fill="#fff" opacity=".27"/>
+  <g transform="translate(246 127) rotate(-8 54 137)">
+    <g clip-path="url(#bottle)"><rect y="154" width="108" height="120" fill="#7d4ee6"/><rect y="96" width="108" height="58" fill="#ff65a3"/><rect y="38" width="108" height="58" fill="#46d99a"/></g>
+    <path d="M0 0h108v220a54 54 0 0 1-108 0z" fill="url(#glass)" stroke="#fff" stroke-width="8"/><path d="M17 20v173" stroke="#fff" stroke-opacity=".65" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(426 105)">
+    <g clip-path="url(#bottle)"><rect y="160" width="108" height="114" fill="#36c5f0"/><rect y="102" width="108" height="58" fill="#ffd447"/><rect y="44" width="108" height="58" fill="#ff65a3"/></g>
+    <path d="M0 0h108v220a54 54 0 0 1-108 0z" fill="url(#glass)" stroke="#fff" stroke-width="8"/><path d="M17 20v173" stroke="#fff" stroke-opacity=".65" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(606 127) rotate(8 54 137)">
+    <g clip-path="url(#bottle)"><rect y="160" width="108" height="114" fill="#46d99a"/><rect y="102" width="108" height="58" fill="#36c5f0"/><rect y="44" width="108" height="58" fill="#7d4ee6"/></g>
+    <path d="M0 0h108v220a54 54 0 0 1-108 0z" fill="url(#glass)" stroke="#fff" stroke-width="8"/><path d="M17 20v173" stroke="#fff" stroke-opacity=".65" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <text x="480" y="505" fill="#35245d" font-family="Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="1" text-anchor="middle">AquaBloom</text>
+  <text x="480" y="545" fill="#6d5b88" font-family="Arial, sans-serif" font-size="19" letter-spacing="4" text-anchor="middle">WATER SORT PUZZLE</text>
+</svg>

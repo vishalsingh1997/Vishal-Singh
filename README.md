@@ -9,9 +9,16 @@ Install dependencies with `npm install`, then run `npm run dev` and open http://
 ## Updating content
 
 - Home page and CV link: `app/page.jsx`; PDF files are in `public/assets/cv`.
-- Experience, education and skills: `app/resume/page.jsx`.
-- Projects and their links: `app/work/page.jsx`.
-- Services: `app/services/page.jsx`; keep the contact form choices in `app/contact/page.jsx` in sync.
+- Experience, education and skills: `components/sections/Resume.jsx`.
+- Projects and their links: `lib/work-data.js`.
+- Services: `lib/services-data.js`; keep the contact form choices in `components/sections/Contact.jsx` in sync.
 - The contact form sends its fields through the configured EmailJS service and template. Verify the template and delivery after changing either configuration or form fields.
 
 Review the résumé, current role, project links and portfolio figures periodically to keep them accurate.
+
+## Release versions and rollback
+
+- `v0.1.0` marks the portfolio immediately before the single-page redesign.
+- `v1.0.0` marks the single-page redesign.
+
+To inspect the earlier version locally, run `git switch --detach v0.1.0`; return to the current branch with `git switch main`. To undo the redesign in a new commit, use `git revert v1.0.0` on the current branch and resolve any conflicts before pushing. Reverting preserves the existing history; review the result and deployment before publishing.

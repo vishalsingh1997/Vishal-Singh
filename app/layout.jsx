@@ -1,35 +1,33 @@
-import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-
-// components
 import Header from "@/components/Header";
-import PageTransition from "@/components/PageTransition";
-import StairTransition from "@/components/StairTransition";
+import SiteBackground from "@/components/SiteBackground";
+import MotionProvider from "@/components/MotionProvider";
 import { ToastContainer } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
+import "react-toastify/dist/ReactToastify.css";
 
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
-  variable: "--font-jetBrainsMono",
-});
+const geist = localFont({ src: "./fonts/GeistVF.woff", variable: "--font-sans" });
+const mono = localFont({ src: "./fonts/GeistMonoVF.woff", variable: "--font-mono" });
 
 export const metadata = {
-  title: "Vishal Singh: A Software Developer",
-  description:
-    "Vishal Singh: A Software Developer, you can contact me on linkedin, Email & Contact No.",
+  title: "Vishal Singh | Full Stack Developer",
+  description: "Portfolio of Vishal Singh, a full stack developer building thoughtful web experiences.",
 };
+
+const themeScript = `(function(){try{var saved=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=saved==='light'||saved==='dark'?saved:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}})();`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={jetBrainsMono.variable}>
-        <Header />
-        <StairTransition />
-        <PageTransition>
-          {children}
-          <ToastContainer />
-        </PageTransition>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <body className={`${geist.variable} ${mono.variable}`}>
+        <SiteBackground />
+        <MotionProvider><div className="site-shell">
+          <Header />
+          <main id="main-content">{children}</main>
+          <footer className="site-footer wrap"><span>© {new Date().getFullYear()} Vishal Singh</span><span>Designed & built with care <span className="accent">✳</span></span></footer>
+        </div></MotionProvider>
+        <ToastContainer position="bottom-right" />
       </body>
     </html>
   );
