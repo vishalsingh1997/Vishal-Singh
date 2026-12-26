@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaHtml5, FaCss3, FaReact, FaJs, FaNodeJs, FaBootstrap, FaWordpress, FaGithub, FaShopify } from "react-icons/fa";
-import { SiTailwindcss, SiNextdotjs, SiExpress, SiTypescript, SiMongodb, SiMui, SiRedux, SiPostgresql, SiAntdesign } from "react-icons/si";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { FaHtml5, FaCss3, FaReact, FaJs, FaNodeJs, FaBootstrap, FaWordpress, FaGithub, FaShopify, FaGitAlt } from "react-icons/fa";
+import { SiTailwindcss, SiNextdotjs, SiExpress, SiTypescript, SiMongodb, SiMui, SiRedux, SiPostgresql, SiAntdesign, SiSupabase, SiSqlite, SiExpo, SiVercel, SiFramer, SiRadixui, SiGithubactions } from "react-icons/si";
 import * as Tabs from "@radix-ui/react-tabs";
 import PageIntro from "@/components/PageIntro";
-import { Download, ArrowUpRight } from "lucide-react";
+import { Download, ArrowUpRight, Boxes, Braces, KeyRound, Workflow } from "lucide-react";
 
 // about data
 
@@ -100,87 +100,68 @@ const education = {
   ],
 };
 
-// skills data
+// Skills are grouped by how they are used across projects.
 const skills = {
   title: "My Skills",
-  description:
-    "Skilled in multiple technologies, with a focus on React.js, Next.js, MERN stack, and WordPress for dynamic web development.",
-  skillslist: [
-    {
-      icon: <FaHtml5 />,
-      name: "HTML 5",
-    },
-    {
-      icon: <FaCss3 />,
-      name: "CSS 3",
-    },
-    {
-      icon: <FaJs />,
-      name: "JavaScript",
-    },
-    {
-      icon: <SiTypescript />,
-      name: "TypeScript",
-    },
-    {
-      icon: <FaReact />,
-      name: "React JS",
-    },
-    {
-      icon: <SiRedux />,
-      name: "Redux Toolkit",
-    },
-    {
-      icon: <SiNextdotjs />,
-      name: "Next.JS",
-    },
-    {
-      icon: <FaBootstrap />,
-      name: "Bootstrap",
-    },
-    {
-      icon: <SiMui />,
-      name: "Material UI",
-    },
-    {
-      icon: <SiTailwindcss />,
-      name: "Tailwind Css",
-    },
-    {
-      icon: <SiAntdesign />,
-      name: "Ant Design",
-    },
-    {
-      icon: <SiMongodb />,
-      name: "MongoDB",
-    },
-    {
-      icon: <SiPostgresql />,
-      name: "PostgreSQL",
-    },
-    {
-      icon: <SiExpress />,
-      name: "Express JS",
-    },
-    {
-      icon: <FaNodeJs />,
-      name: "Node JS",
-    },
-    {
-      icon: <FaGithub />,
-      name: "Github",
-    },
-    {
-      icon: <FaWordpress />,
-      name: "WordPress",
-    },
-    {
-      icon: <FaShopify />,
-      name: "Shopify",
-    },
+  description: "The tools and technologies I use to build web applications, mobile experiences, and business products.",
+  groups: [
+    { id: "frontend", title: "Frontend & Languages", items: [
+      { icon: <FaHtml5 />, name: "HTML 5" }, { icon: <FaCss3 />, name: "CSS 3" },
+      { icon: <FaJs />, name: "JavaScript" }, { icon: <SiTypescript />, name: "TypeScript" },
+      { icon: <FaReact />, name: "React JS" }, { icon: <SiNextdotjs />, name: "Next.js" },
+      { icon: <SiRedux />, name: "Redux Toolkit" }, { icon: <Boxes />, name: "Zustand" },
+    ] },
+    { id: "ui", title: "UI & Styling", items: [
+      { icon: <SiTailwindcss />, name: "Tailwind CSS" }, { icon: <FaBootstrap />, name: "Bootstrap" },
+      { icon: <SiMui />, name: "Material UI" }, { icon: <SiAntdesign />, name: "Ant Design" },
+      { icon: <SiFramer />, name: "Framer Motion" }, { icon: <SiRadixui />, name: "Radix UI" },
+    ] },
+    { id: "backend", title: "Backend & APIs", items: [
+      { icon: <FaNodeJs />, name: "Node.js" }, { icon: <SiExpress />, name: "Express.js" },
+      { icon: <Braces />, name: "REST APIs" }, { icon: <KeyRound />, name: "JWT & Access Control" },
+    ] },
+    { id: "data", title: "Databases & Platforms", items: [
+      { icon: <SiMongodb />, name: "MongoDB" }, { icon: <SiPostgresql />, name: "PostgreSQL" },
+      { icon: <SiSupabase />, name: "Supabase" }, { icon: <SiSqlite />, name: "SQLite" },
+    ] },
+    { id: "mobile", title: "Mobile Development", items: [
+      { icon: <FaReact />, name: "React Native" }, { icon: <SiExpo />, name: "Expo" },
+      { icon: <SiExpo />, name: "Expo Router" },
+    ] },
+    { id: "tools", title: "Tools & Deployment", items: [
+      { icon: <FaGitAlt />, name: "Git" }, { icon: <FaGithub />, name: "GitHub" },
+      { icon: <SiVercel />, name: "Vercel" }, { icon: <Workflow />, name: "CI/CD" },
+      { icon: <SiGithubactions />, name: "GitHub Actions" },
+    ] },
+    { id: "commerce", title: "CMS & Commerce", items: [
+      { icon: <FaWordpress />, name: "WordPress" }, { icon: <FaShopify />, name: "Shopify" },
+    ] },
   ],
 };
 
+function SkillExplorer() {
+  const reduceMotion = useReducedMotion();
+  return (
+    <Tabs.Root defaultValue="frontend" className="skills-explorer">
+      <p className="skills-explorer-label">SELECT A CATEGORY <span>✳</span></p>
+      <Tabs.List className="skills-picker" aria-label="Skill categories">
+        {skills.groups.map((group) => (
+          <Tabs.Trigger key={group.id} value={group.id} className="skill-filter">
+            {group.title}<span aria-hidden="true">{String(group.items.length).padStart(2, "0")}</span>
+          </Tabs.Trigger>
+        ))}
+      </Tabs.List>
+      {skills.groups.map((group) => (
+        <Tabs.Content key={group.id} value={group.id} className="skill-tabpanel">
+          <div className="skill-group-heading"><h3>{group.title}</h3><span>{String(group.items.length).padStart(2, "0")} SKILLS</span></div>
+          <motion.div className="skills-grid" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.28 }}>
+            {group.items.map((skill) => <div key={skill.name} className="skill-card"><span aria-hidden="true">{skill.icon}</span><strong>{skill.name}</strong></div>)}
+          </motion.div>
+        </Tabs.Content>
+      ))}
+    </Tabs.Root>
+  );
+}
 
 const sections = ["experience", "skills", "education", "about"];
 const labels = { experience: "Experience", skills: "Skills", education: "Education", about: "About me" };
@@ -191,7 +172,7 @@ export default function Resume() {
       <div className="resume-sidebar"><p className="small-label">EXPLORE MY BACKGROUND</p><Tabs.List className="resume-tabs" aria-label="Resume sections">{sections.map((section,index) => <Tabs.Trigger key={section} value={section} className="resume-tab"><span><small>0{index + 1}</small>{labels[section]}</span><ArrowUpRight size={17}/></Tabs.Trigger>)}</Tabs.List><a className="resume-download" href="/assets/cv/vishal-singh-resume-01-12-2026.pdf" target="_blank" rel="noreferrer">DOWNLOAD RESUME <Download size={16}/></a></div>
       <div className="resume-content"><AnimatePresence mode="wait"><motion.div key={active} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:0.2}}>
         <Tabs.Content value="experience" forceMount={active === "experience" ? true : undefined} className="resume-panel"><div className="resume-panel-heading"><span className="small-label">01 / CAREER</span><h2>{experience.title}</h2><p>{experience.description}</p></div><div className="timeline">{experience.items.map((item) => <article className="timeline-item" key={item.company}><span className="timeline-dot"/><div><span className="timeline-date">{item.duration}</span><h3>{item.position}</h3><p>{item.company}</p></div></article>)}</div></Tabs.Content>
-        <Tabs.Content value="skills" forceMount={active === "skills" ? true : undefined} className="resume-panel"><div className="resume-panel-heading"><span className="small-label">02 / TOOLKIT</span><h2>{skills.title}</h2><p>{skills.description}</p></div><div className="skills-grid">{skills.skillslist.map((skill) => <div key={skill.name} className="skill-card"><span aria-hidden="true">{skill.icon}</span><strong>{skill.name}</strong></div>)}</div></Tabs.Content>
+        <Tabs.Content value="skills" forceMount={active === "skills" ? true : undefined} className="resume-panel"><div className="resume-panel-heading"><span className="small-label">02 / TOOLKIT</span><h2>{skills.title}</h2><p>{skills.description}</p></div><SkillExplorer /></Tabs.Content>
         <Tabs.Content value="education" forceMount={active === "education" ? true : undefined} className="resume-panel"><div className="resume-panel-heading"><span className="small-label">03 / LEARNING</span><h2>{education.title}</h2><p>{education.description}</p></div><div className="timeline">{education.items.map((item) => <article className="timeline-item" key={item.institute + item.degree}><span className="timeline-dot"/><div><span className="timeline-date">{item.duration}</span><h3>{item.degree}</h3><p>{item.institute}</p></div></article>)}</div></Tabs.Content>
         <Tabs.Content value="about" forceMount={active === "about" ? true : undefined} className="resume-panel"><div className="resume-panel-heading"><span className="small-label">04 / THE PERSON</span><h2>{about.title}</h2><p>{about.description}</p></div><dl className="about-grid">{about.info.map((item) => <div key={item.fieldName}><dt>{item.fieldName}</dt><dd>{item.path ? <a href={item.path}>{item.fieldValue}</a> : item.fieldValue}</dd></div>)}</dl></Tabs.Content>
       </motion.div></AnimatePresence></div>

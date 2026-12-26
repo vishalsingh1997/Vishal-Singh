@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import SiteBackground from "@/components/SiteBackground";
 import MotionProvider from "@/components/MotionProvider";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }) {
           <main id="main-content">{children}</main>
           <footer className="site-footer wrap"><span>© {new Date().getFullYear()} Vishal Singh</span><span>Designed & built with care <span className="accent">✳</span></span></footer>
         </div></MotionProvider>
+        <WhatsAppButton />
         <ToastContainer position="bottom-right" />
       </body>
     </html>

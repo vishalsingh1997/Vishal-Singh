@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
@@ -13,6 +13,8 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const menuRef = useRef(null);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     let frame = 0;
@@ -40,6 +42,26 @@ export default function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const dismissOnOutsidePress = (event) => {
+      if (!menuRef.current?.contains(event.target) && !toggleRef.current?.contains(event.target)) setOpen(false);
+    };
+    const dismissOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismissOnOutsidePress);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOnOutsidePress);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [open]);
+
   const toggleTheme = () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
@@ -53,9 +75,9 @@ export default function Header() {
       <div className="header-actions">
         <button className="theme-toggle icon-button" type="button" onClick={toggleTheme} aria-label="Toggle light and dark mode"><Sun className="theme-sun" size={18} /><Moon className="theme-moon" size={18} /></button>
         <Link className="header-contact" href="/#contact" onClick={() => navigate("contact")}>LET’S TALK <ArrowUpRight size={15} /></Link>
-        <button className="menu-toggle icon-button" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
+        <button ref={toggleRef} className="menu-toggle icon-button" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
       </div>
-      {open && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{links.map((link) => <Link href={`/#${link.id}`} key={link.id} onClick={() => navigate(link.id)} aria-current={active === link.id ? "location" : undefined}>{link.name}<ArrowUpRight size={16} /></Link>)}</nav>}
+      {open && <nav ref={menuRef} id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{links.map((link) => <Link href={`/#${link.id}`} key={link.id} onClick={() => navigate(link.id)} aria-current={active === link.id ? "location" : undefined}>{link.name}<ArrowUpRight size={16} /></Link>)}</nav>}
     </header>
   );
 }
