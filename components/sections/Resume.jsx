@@ -6,6 +6,8 @@ import { SiTailwindcss, SiNextdotjs, SiExpress, SiTypescript, SiMongodb, SiMui, 
 import * as Tabs from "@radix-ui/react-tabs";
 import PageIntro from "@/components/PageIntro";
 import { Download, ArrowUpRight, Boxes, Braces, KeyRound, Workflow } from "lucide-react";
+import { resumePath } from "@/lib/resume";
+import { skills } from "@/lib/skills-data";
 
 // about data
 
@@ -100,43 +102,12 @@ const education = {
   ],
 };
 
-// Skills are grouped by how they are used across projects.
-const skills = {
-  title: "My Skills",
-  description: "The tools and technologies I use to build web applications, mobile experiences, and business products.",
-  groups: [
-    { id: "frontend", title: "Frontend & Languages", items: [
-      { icon: <FaHtml5 />, name: "HTML 5" }, { icon: <FaCss3 />, name: "CSS 3" },
-      { icon: <FaJs />, name: "JavaScript" }, { icon: <SiTypescript />, name: "TypeScript" },
-      { icon: <FaReact />, name: "React JS" }, { icon: <SiNextdotjs />, name: "Next.js" },
-      { icon: <SiRedux />, name: "Redux Toolkit" }, { icon: <Boxes />, name: "Zustand" },
-    ] },
-    { id: "ui", title: "UI & Styling", items: [
-      { icon: <SiTailwindcss />, name: "Tailwind CSS" }, { icon: <FaBootstrap />, name: "Bootstrap" },
-      { icon: <SiMui />, name: "Material UI" }, { icon: <SiAntdesign />, name: "Ant Design" },
-      { icon: <SiFramer />, name: "Framer Motion" }, { icon: <SiRadixui />, name: "Radix UI" },
-    ] },
-    { id: "backend", title: "Backend & APIs", items: [
-      { icon: <FaNodeJs />, name: "Node.js" }, { icon: <SiExpress />, name: "Express.js" },
-      { icon: <Braces />, name: "REST APIs" }, { icon: <KeyRound />, name: "JWT & Access Control" },
-    ] },
-    { id: "data", title: "Databases & Platforms", items: [
-      { icon: <SiMongodb />, name: "MongoDB" }, { icon: <SiPostgresql />, name: "PostgreSQL" },
-      { icon: <SiSupabase />, name: "Supabase" }, { icon: <SiSqlite />, name: "SQLite" },
-    ] },
-    { id: "mobile", title: "Mobile Development", items: [
-      { icon: <FaReact />, name: "React Native" }, { icon: <SiExpo />, name: "Expo" },
-      { icon: <SiExpo />, name: "Expo Router" },
-    ] },
-    { id: "tools", title: "Tools & Deployment", items: [
-      { icon: <FaGitAlt />, name: "Git" }, { icon: <FaGithub />, name: "GitHub" },
-      { icon: <SiVercel />, name: "Vercel" }, { icon: <Workflow />, name: "CI/CD" },
-      { icon: <SiGithubactions />, name: "GitHub Actions" },
-    ] },
-    { id: "commerce", title: "CMS & Commerce", items: [
-      { icon: <FaWordpress />, name: "WordPress" }, { icon: <FaShopify />, name: "Shopify" },
-    ] },
-  ],
+// The shared skill data keeps the homepage total and the category explorer in sync.
+const skillIcons = {
+  FaHtml5, FaCss3, FaReact, FaJs, FaNodeJs, FaBootstrap, FaWordpress, FaGithub, FaShopify, FaGitAlt,
+  SiTailwindcss, SiNextdotjs, SiExpress, SiTypescript, SiMongodb, SiMui, SiRedux, SiPostgresql,
+  SiAntdesign, SiSupabase, SiSqlite, SiExpo, SiVercel, SiFramer, SiRadixui, SiGithubactions,
+  Boxes, Braces, KeyRound, Workflow,
 };
 
 function SkillExplorer() {
@@ -155,7 +126,7 @@ function SkillExplorer() {
         <Tabs.Content key={group.id} value={group.id} className="skill-tabpanel">
           <div className="skill-group-heading"><h3>{group.title}</h3><span>{String(group.items.length).padStart(2, "0")} SKILLS</span></div>
           <motion.div className="skills-grid" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.28 }}>
-            {group.items.map((skill) => <div key={skill.name} className="skill-card"><span aria-hidden="true">{skill.icon}</span><strong>{skill.name}</strong></div>)}
+            {group.items.map((skill) => { const Icon = skillIcons[skill.icon]; return <div key={skill.name} className="skill-card"><span aria-hidden="true"><Icon /></span><strong>{skill.name}</strong></div>; })}
           </motion.div>
         </Tabs.Content>
       ))}
@@ -167,9 +138,9 @@ const sections = ["experience", "skills", "education", "about"];
 const labels = { experience: "Experience", skills: "Skills", education: "Education", about: "About me" };
 export default function Resume() {
   const [active, setActive] = useState("experience");
-  return <section id="resume" className="wrap page-space portfolio-section"><PageIntro index="03" label="A LITTLE ABOUT ME" title="The story so" accent="far" description="A closer look at the experience, skills and ideas behind the work." action={{href:"/assets/cv/vishal-singh-resume-01-12-2026.pdf",label:"DOWNLOAD CV"}} />
+  return <section id="resume" className="wrap page-space portfolio-section"><PageIntro index="03" label="A LITTLE ABOUT ME" title="The story so" accent="far" description="A closer look at the experience, skills and ideas behind the work." action={{href:resumePath,label:"DOWNLOAD CV",download:true}} />
     <Tabs.Root value={active} onValueChange={setActive} className="resume-layout">
-      <div className="resume-sidebar"><p className="small-label">EXPLORE MY BACKGROUND</p><Tabs.List className="resume-tabs" aria-label="Resume sections">{sections.map((section,index) => <Tabs.Trigger key={section} value={section} className="resume-tab"><span><small>0{index + 1}</small>{labels[section]}</span><ArrowUpRight size={17}/></Tabs.Trigger>)}</Tabs.List><a className="resume-download" href="/assets/cv/vishal-singh-resume-01-12-2026.pdf" target="_blank" rel="noreferrer">DOWNLOAD RESUME <Download size={16}/></a></div>
+      <div className="resume-sidebar"><p className="small-label">EXPLORE MY BACKGROUND</p><Tabs.List className="resume-tabs" aria-label="Resume sections">{sections.map((section,index) => <Tabs.Trigger key={section} value={section} className="resume-tab"><span><small>0{index + 1}</small>{labels[section]}</span><ArrowUpRight size={17}/></Tabs.Trigger>)}</Tabs.List><a className="resume-download" href={resumePath} download>DOWNLOAD RESUME <Download size={16}/></a></div>
       <div className="resume-content"><AnimatePresence mode="wait"><motion.div key={active} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:0.2}}>
         <Tabs.Content value="experience" forceMount={active === "experience" ? true : undefined} className="resume-panel"><div className="resume-panel-heading"><span className="small-label">01 / CAREER</span><h2>{experience.title}</h2><p>{experience.description}</p></div><div className="timeline">{experience.items.map((item) => <article className="timeline-item" key={item.company}><span className="timeline-dot"/><div><span className="timeline-date">{item.duration}</span><h3>{item.position}</h3><p>{item.company}</p></div></article>)}</div></Tabs.Content>
         <Tabs.Content value="skills" forceMount={active === "skills" ? true : undefined} className="resume-panel"><div className="resume-panel-heading"><span className="small-label">02 / TOOLKIT</span><h2>{skills.title}</h2><p>{skills.description}</p></div><SkillExplorer /></Tabs.Content>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title">
+<title id="title">Illustrated project cover for AI SUPPORT AND BOOKING</title>
+<defs><pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="#e1f0df" stroke-opacity=".07"/></pattern><radialGradient id="glow"><stop stop-color="#89e9b1" stop-opacity=".22"/><stop offset="1" stop-color="#89e9b1" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="750" fill="#111b16"/><rect width="1200" height="750" fill="url(#grid)"/><circle cx="890" cy="360" r="390" fill="url(#glow)"/>
+<rect x="56" y="56" width="1088" height="638" rx="4" fill="none" stroke="#e0f2df" stroke-opacity=".18"/>
+<text x="92" y="115" fill="#89e9b1" font-family="Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4">V / S     •     SELECTED WORK</text>
+<text x="92" y="320" fill="#e7eee3" font-family="Arial, sans-serif" font-weight="700" font-size="68" letter-spacing="-2">AI SUPPORT</text><text x="92" y="398" fill="#89e9b1" font-family="Arial, sans-serif" font-weight="700" font-size="68" letter-spacing="-2">AND BOOKING</text>
+<text x="94" y="460" fill="#a6b6a8" font-family="Arial, sans-serif" font-size="18" letter-spacing="4">CONVERSATIONAL AI</text>
+<circle cx="908" cy="360" r="188" fill="none" stroke="#89e9b1" stroke-opacity=".3"/><circle cx="908" cy="360" r="145" fill="none" stroke="#89e9b1" stroke-opacity=".25"/><circle cx="908" cy="360" r="88" fill="#89e9b1" fill-opacity=".1" stroke="#89e9b1" stroke-opacity=".7"/><path d="M870 360h76m-38-38v76" stroke="#89e9b1" stroke-width="3" stroke-linecap="round"/>
+<text x="92" y="640" fill="#a6b6a8" font-family="Arial, sans-serif" font-size="17" letter-spacing="3">PROJECT COVER / VISHAL SINGH</text><text x="1032" y="640" fill="#89e9b1" font-family="Arial, sans-serif" font-size="22">01</text></svg>
